@@ -1,5 +1,7 @@
 # linkedin-mcp-server
 
+[![CI](https://github.com/N-Graves/linkedin-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/N-Graves/linkedin-mcp-server/actions/workflows/ci.yml)
+
 A [Model Context Protocol](https://modelcontextprotocol.io) server for the **LinkedIn API**.
 
 MIT licensed.
