@@ -10,6 +10,34 @@ MIT licensed.
 npm install -g @nasdigitaluk/linkedin-mcp
 ```
 
+## Use it with Claude
+
+Needs Node.js 20 or newer. The server talks over stdio, so any MCP client can run it. Credentials are explained under Configuration / Authentication below; the values here are placeholders.
+
+**Claude Code:**
+
+```bash
+claude mcp add linkedin-mcp -e LINKEDIN_ACCESS_TOKEN=your-linkedin-token -- npx -y @nasdigitaluk/linkedin-mcp
+```
+
+**Claude Desktop** (`claude_desktop_config.json`), or any client that takes the same shape:
+
+```json
+{
+  "mcpServers": {
+    "linkedin-mcp": {
+      "command": "npx",
+      "args": ["-y", "@nasdigitaluk/linkedin-mcp"],
+      "env": {
+        "LINKEDIN_ACCESS_TOKEN": "your-linkedin-token"
+      }
+    }
+  }
+}
+```
+
+Restart the client, then ask it to list the tools from `linkedin-mcp`. Set `MCP_READ_ONLY=1` while you are trying it out, so nothing can be changed.
+
 ## Configuration
 
 ```json
@@ -89,6 +117,26 @@ MCP_READ_ONLY=1       refuse anything that changes state
 MCP_NO_DESTRUCTIVE=1  allow posting, refuse deletes
 ```
 
+## Build from source
+
+```bash
+git clone https://github.com/N-Graves/linkedin-mcp-server.git
+cd linkedin-mcp-server
+npm ci
+npm run build
+npm test
+```
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Build into `dist/` |
+| `npm run generate` | Regenerate the operation catalogue from the vendored API spec |
+| `npm run start` | Run the built server on stdio |
+| `npm run test` | Run the tests |
+| `npm run lint` | Type-check (`tsc --noEmit`) |
+| `npm run smoke` | Build, then run the smoke check against the built output |
+| `npm run prepublishOnly` | Runs automatically before `npm publish` |
+
 ## Testing
 
 ```bash
@@ -99,6 +147,10 @@ SMOKE_ENV='{"LINKEDIN_ACCESS_TOKEN":"x"}' npm run smoke   # real MCP over stdio
 ## Built on
 
 [`@nasdigitaluk/mcp-server-core`](https://github.com/N-Graves/mcp-server-core).
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report a problem or send a change, and [SECURITY.md](SECURITY.md) for reporting a vulnerability privately. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 
